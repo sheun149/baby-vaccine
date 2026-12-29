@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3D3B">
+<title>우리 아기 예방접종 로드맵 — 신생아·영유아 단계별 접종 시간축</title>
+<meta name="description" content="출생~만 12세 국가예방접종(NIP·무료)과 유료·선택 접종을 가로 시간축으로 정리한 우리 아기 예방접종 로드맵. 단계별 접종 시기·질병, 국내 유통 백신 제품명·제조사, 같은 날 동시접종 안내와 백신 비교.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="예방접종 로드맵">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<style>
+@font-face{
+  font-family:'Pretendard';
+  src:url('./PretendardVariable.woff2') format('woff2-variations');
+  font-weight:100 900; font-style:normal; font-display:swap;
+}
+:root{
+  --bg:#F4F6F9;
+  --card:#FFFFFF;
+  --ink:#101828;
+  --ink2:#344054;
+  --muted:#667085;
+  --faint:#98A2B3;
+  --line:#E9ECF1;
+  --line2:#F1F3F7;
+  --teal:#0E9384;
+  --teal-ink:#0B6B60;
+  --teal-soft:#E6F6F3;
+  --teal-line:#BFE5DF;
+  --amber:#D9631E;
+  --amber-ink:#B54708;
+  --amber-soft:#FFF1E6;
+  --amber-line:#F9D5BD;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR',sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--bg);
+  letter-spacing:-0.015em;-webkit-font-smoothing:antialiased;
+  word-break:keep-all;overflow-wrap:break-word;
+  overflow-x:clip;
+}
+button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;letter-spacing:inherit;text-align:left}
+input{font-family:inherit;letter-spacing:inherit}
+h1,h2,p,ul,li{margin:0;padding:0}
+ul{list-style:none}
+::selection{background:var(--teal-soft)}
+
+.app{
+  position:relative;width:100%;max-width:430px;margin:0 auto;min-height:100vh;
+  background:
+    radial-gradient(90% 26% at 50% 0%, #E9F5F3 0%, rgba(233,245,243,0) 70%),
+    var(--bg);
+  overflow-x:clip;
+}
+@media (min-width:481px){
+  body{background:#E4E9EF}
+  .app{box-shadow:0 30px 80px -40px rgba(16,24,40,.35);min-height:100vh}
+}
+
+/* ---------- sticky topbar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;gap:9px;
+  padding:11px 18px 10px;
+  background:rgba(244,246,249,.88);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);
+  backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid rgba(233,236,241,.9);
+}
+.tb-ico{
+  flex:none;width:28px;height:28px;border-radius:9px;
+  background:linear-gradient(155deg,#12A594,#0B7A70);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 12px -6px rgba(14,147,132,.65);
+}
+.tb-title{font-size:15.5px;font-weight:800;letter-spacing:-0.025em;line-height:1.2;white-space:nowrap}
+.tb-tag{
+  flex:none;font-size:10.5px;font-weight:700;color:var(--teal-ink);
+  background:var(--teal-soft);border:1px solid var(--teal-line);
+  padding:3px 7px;border-radius:999px;letter-spacing:0;
+}
+.tb-right{margin-left:auto;font-size:10.5px;color:var(--faint);font-weight:600;white-space:nowrap}
+
+/* ---------- filter chips ---------- */
+.filters{
+  display:flex;gap:7px;padding:14px 18px 0;z-index:35;
+  background:none;
+  padding-bottom:8px;
+}
+.fchip{
+  display:inline-flex;align-items:center;gap:5px;
+  height:34px;padding:0 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);
+  font-size:12.5px;font-weight:650;color:var(--ink2);
+  white-space:nowrap;transition:all .16s ease;
+}
+.fchip .cnt{font-size:11px;font-weight:700;color:var(--faint)}
+.fchip.is-on{background:#101828;border-color:#101828;color:#fff;box-shadow:0 8px 14px -10px rgba(16,24,40,.7)}
+.fchip.is-on .cnt{color:rgba(255,255,255,.65)}
+.fchip.free.is-on{background:#0B7A70;border-color:#0B7A70}
+.fchip.paid.is-on{background:#C2551A;border-color:#C2551A}
+
+/* ---------- timeline ---------- */
+.tl{padding:6px 18px 0}
+.stage{padding-top:12px;scroll-margin-top:132px}
+.stage.is-hidden{display:none}
+.stage-head{display:flex;align-items:center;gap:11px;margin-bottom:10px;position:relative}
+.stage-head > div:nth-child(2){min-width:0;flex:1}
+.stage-mark{
+  flex:none;width:46px;height:46px;border-radius:15px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12.5px;font-weight:800;letter-spacing:-0.03em;
+  background:linear-gradient(160deg,#E9F7F4,#D8F0EB);
+  color:var(--teal-ink);
+  border:1px solid #CBEAE5;
+}
+.stage-kicker{font-size:11.5px;font-weight:700;color:var(--teal);letter-spacing:-0.005em;line-height:1.3}
+.stage h2{font-size:17.5px;font-weight:800;letter-spacing:-0.035em;line-height:1.3;margin-top:2px;color:var(--ink)}
+.stage-head:has(.stage-flag:not([hidden])) h2{padding-right:0}
+.stage-flag{
+  position:absolute;right:0;top:-1px;font-size:10px;font-weight:700;color:#fff;
+  background:#0E9384;padding:5px 8px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 8px 14px -8px rgba(14,147,132,.7);
+}
+.stage.is-current .stage-mark{
+  background:linear-gradient(155deg,#12A594,#0B7A70);color:#fff;border-color:transparent;
+  box-shadow:0 10px 18px -10px rgba(14,147,132,.8);
+}
+.stage.is-optional .stage-mark{
+  background:linear-gradient(160deg,#FFF2E8,#FFE5D1);color:var(--amber-ink);border-color:var(--amber-line);
+}
+.stage.is-optional .stage-kicker{color:var(--amber)}
+
+/* dose stepper */
+.dose{
+  display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:6px 10px;margin-bottom:8px;
+}
+.dose-item{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.d-ico{
+  flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10.5px;font-weight:800;background:var(--line2);color:var(--faint);
+}
+.d-age{font-size:12.5px;font-weight:750;color:var(--ink2);white-space:nowrap}
+.d-lb{font-size:10.5px;font-weight:600;color:var(--faint);white-space:nowrap}
+.dose-line{flex:none;width:12px;height:2px;border-radius:2px;background:var(--line)}
+.dose-item.is-done .d-ico{background:var(--teal-soft);color:var(--teal-ink)}
+.dose-item.is-done .d-lb{color:var(--teal-ink)}
+.dose-item.is-now .d-ico{background:#0E9384;color:#fff;box-shadow:0 0 0 4px rgba(14,147,132,.16)}
+.dose-item.is-now .d-age{color:var(--ink)}
+.dose-item.is-now .d-lb{color:var(--teal);font-weight:700}
+
+/* ---------- vaccine card ---------- */
+.vx{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 1px 2px rgba(16,24,40,.035);
+  margin-bottom:8px;overflow:hidden;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.vx.is-hidden{display:none}
+.vx.is-open{border-color:var(--teal-line);box-shadow:0 16px 30px -24px rgba(14,147,132,.55)}
+.vx[data-access="paid"].is-open,.vx[data-access="mixed"].is-open{border-color:var(--amber-line);box-shadow:0 16px 30px -24px rgba(217,99,30,.45)}
+.vx-head{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px 9px 10px}
+.vx-ico{
+  flex:none;width:34px;height:34px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--teal-soft);color:var(--teal-ink);
+}
+.vx[data-access="paid"] .vx-ico,.vx[data-access="mixed"] .vx-ico{background:var(--amber-soft);color:var(--amber-ink)}
+.vx-txt{flex:1;min-width:0}
+.vx-t{display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px}
+.vx-name{font-size:14.5px;font-weight:750;letter-spacing:-0.025em;color:var(--ink);line-height:1.3}
+.badge{
+  display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:750;
+  padding:2.5px 6px;border-radius:6px;white-space:nowrap;letter-spacing:-0.01em;
+}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+.badge.free{background:var(--teal-soft);color:var(--teal-ink)}
+.badge.paid{background:var(--amber-soft);color:var(--amber-ink)}
+.vx-sub{display:block;margin-top:3px;font-size:11.8px;font-weight:500;color:var(--muted);line-height:1.4}
+.vx-sub .badge{vertical-align:1.5px;margin-right:3px}
+.chev{flex:none;color:var(--faint);transition:transform .24s ease}
+.vx.is-open .chev{transform:rotate(180deg);color:var(--teal)}
+
+.vx-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.3,.7,.2,1)}
+.vx.is-open .vx-body{grid-template-rows:1fr}
+.vx-inner{overflow:hidden;min-height:0}
+.vx-pad{padding:2px 12px 9px;border-top:1px solid var(--line2);margin:0 0;padding-top:9px}
+
+/* 예방 질병 스트립 */
+.disease{
+  display:flex;gap:7px;align-items:flex-start;
+  background:#F1F6FF;border:1px solid #DBE6FA;border-radius:12px;
+  padding:6px 9px;margin-bottom:8px;
+}
+.d-k{
+  flex:none;font-size:9.8px;font-weight:800;color:#fff;background:#3B6FE0;border-radius:6px;
+  padding:2.5px 5px;letter-spacing:-0.01em;margin-top:1px;white-space:nowrap;
+}
+.disease p{font-size:11.5px;font-weight:600;color:#1E3A6B;line-height:1.46;letter-spacing:-0.02em}
+.disease b{font-weight:800;color:#14306A}
+
+/* 같은 날 동시 접종 안내 */
+.sameday{
+  display:flex;gap:9px;align-items:center;
+  background:linear-gradient(170deg,#F1FAF8 0%,#E6F6F3 100%);
+  border:1px solid var(--teal-line);border-radius:14px;
+  padding:6px 10px;margin-bottom:8px;
+}
+.sd-ico{
+  flex:none;width:26px;height:26px;border-radius:50%;background:#0E9384;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 12px -6px rgba(14,147,132,.7);
+}
+.sd-txt{min-width:0;flex:1}
+.sd-txt b{display:block;font-size:12px;font-weight:800;color:#0B5B53;letter-spacing:-0.02em;line-height:1.3}
+.sd-txt span{display:block;font-size:11px;font-weight:600;color:#2C6A63;line-height:1.4;margin-top:1px;letter-spacing:-0.015em}
+.sameday.sm{align-items:flex-start;padding:7px 10px;gap:8px}
+.sameday.sm .sd-ico{width:22px;height:22px;margin-top:1px}
+.sameday.sm .sd-txt b{font-size:11.4px}
+.sameday.sm .sd-txt span{font-size:10.7px}
+
+.facts{display:flex;gap:6px;margin-bottom:9px}
+.fact{
+  flex:1;min-width:0;background:#F7F9FB;border:1px solid #EEF1F5;border-radius:11px;
+  padding:5px 8px 6px;
+}
+.fact span{display:block;font-size:9.8px;font-weight:600;color:var(--faint);letter-spacing:-0.005em;line-height:1.3}
+.fact b{display:block;margin-top:1px;font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.35}
+.p-d{flex-basis:100%;font-size:11.2px;font-weight:600;color:var(--muted);margin-top:1px;letter-spacing:-0.015em;line-height:1.4}
+.p-d b{color:var(--ink2);font-weight:750}
+.factline{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.fx{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:650;color:var(--ink2);background:#F4F6F9;border:1px solid #E9EDF3;border-radius:8px;padding:3px 7px;letter-spacing:-0.015em;line-height:1.3}
+.fx i{font-style:normal;font-size:9.5px;font-weight:600;color:var(--faint)}
+.mini3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.m3{background:#F8FAFC;border:1px solid #EEF1F6;border-radius:11px;padding:6px 7px 7px;min-width:0}
+.m3-k{display:inline-block;font-size:9.3px;font-weight:800;color:var(--teal-ink);background:var(--teal-soft);border-radius:5px;padding:1.5px 5px;line-height:1.25}
+.m3 b{display:block;font-size:10.8px;font-weight:750;line-height:1.32;margin-top:4px;letter-spacing:-0.02em}
+.m3 em{display:block;font-style:normal;font-size:9.6px;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.3;letter-spacing:-0.015em}
+
+.sect-label{
+  display:flex;align-items:center;gap:6px;font-size:10.8px;font-weight:750;color:var(--muted);
+  margin:0 0 6px;
+}
+.sect-label::before{content:'';width:3px;height:10px;border-radius:2px;background:var(--teal);flex:none}
+.sect-label.paid::before{background:var(--amber)}
+
+.prods{background:#F8FAFC;border:1px solid #EEF1F6;border-radius:13px;padding:2px 11px;margin-bottom:10px}
+.prod{padding:7px 0;border-top:1px solid #EDF0F5;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px;row-gap:1px}
+.prod:first-child{border-top:0}
+.p-n{font-size:13px;font-weight:700;color:var(--ink);line-height:1.4;letter-spacing:-0.02em}
+.p-c{font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.4;margin-left:auto}
+.p-p{flex-basis:100%;font-size:11.2px;font-weight:700;color:var(--amber-ink);margin-top:1px}
+.p-tag{
+  flex:none;font-size:10px;font-weight:700;color:var(--teal-ink);background:var(--teal-soft);
+  border-radius:6px;padding:2px 5px;margin-left:1px;
+}
+.p-tag.amber{color:var(--amber-ink);background:var(--amber-soft)}
+
+.grp{margin-bottom:10px}
+.grp:last-child{margin-bottom:0}
+.grp-h{display:flex;align-items:center;gap:6px;margin:0 0 5px}
+.grp-t{font-size:11.3px;font-weight:700;color:var(--ink2)}
+
+/* combo compare */
+.combos{display:flex;flex-direction:column;gap:7px;margin-bottom:11px}
+.combo{
+  border:1px solid #EAEef3;border-radius:14px;padding:9px 11px 10px;background:#FAFBFD;
+}
+.combo.c6{border-color:var(--teal-line);background:linear-gradient(170deg,#F1FAF8 0%,#E9F6F3 100%)}
+.combo-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.combo-val{
+  font-size:11.5px;font-weight:800;color:#fff;background:#0E9384;border-radius:8px;padding:3px 7px;letter-spacing:-0.02em;
+}
+.combo.c5 .combo-val{background:#5B6B82}
+.combo.c4 .combo-val{background:#8794A8}
+.combo-sub{font-size:11.3px;font-weight:700;color:var(--ink2);letter-spacing:-0.01em}
+.combo-note{font-size:10.6px;font-weight:700;color:var(--teal-ink);margin-left:auto;white-space:nowrap}
+.combo-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;margin-top:3px;padding-top:3px;border-top:1px dashed #D6E4E1}
+.combo.c5 .combo-p,.combo.c4 .combo-p{border-top-color:#E2E7EF}
+.combo-p .p-n{font-size:12.6px}
+.combo-p .p-c{font-size:11.2px}
+.combo-tip{margin-top:5px;font-size:10.8px;font-weight:600;color:var(--teal-ink);line-height:1.45}
+.combo-d{margin-top:2px;font-size:10.7px;font-weight:600;color:var(--ink2);line-height:1.36;letter-spacing:-0.015em}
+.combo-d b{font-weight:800;color:var(--ink)}
+.combos{gap:4px!important}
+.combo{padding:6px 10px 6px!important}
+
+.note{
+  display:flex;gap:7px;background:#FFFBF5;border:1px solid #F6E7CF;border-radius:12px;
+  padding:8px 10px;font-size:11.6px;font-weight:500;color:#6B4E1F;line-height:1.52;
+}
+.note-k{
+  flex:none;font-size:10px;font-weight:800;color:#B54708;background:#FDEBCB;border-radius:6px;
+  padding:2px 5px;height:fit-content;margin-top:1px;letter-spacing:-0.01em;
+}
+.note b{font-weight:750}
+
+/* footer */
+.foot{padding:26px 18px calc(30px + env(safe-area-inset-bottom))}
+.foot-card{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 14px 13px;
+}
+.foot-t{font-size:11px;font-weight:800;color:var(--ink2);letter-spacing:-0.01em;margin-bottom:5px}
+.foot p{font-size:11.4px;line-height:1.6;color:var(--muted);font-weight:500}
+.foot-warn{
+  margin-top:9px!important;padding:8px 10px;border-radius:10px;background:#FEF3F2;border:1px solid #FBD9D3;
+  color:#B42318!important;font-weight:700!important;font-size:11.8px!important;
+}
+.foot-fine{margin-top:9px!important;color:var(--faint)!important;font-size:10.8px!important}
+.foot-end{margin-top:14px;text-align:center;font-size:10.5px;font-weight:600;color:var(--faint);letter-spacing:.01em}
+
+/* ============================================================
+   v2 — 가로 시간축(Horizontal Timeline) 시안
+   ============================================================ */
+[hidden]{display:none!important}
+.topbar{padding:8px 16px 7px}
+@media (max-width:350px){
+  .tb-right{display:none}
+  .tb-title{font-size:14.5px}
+  .dose{gap:4px;padding:5px 8px}
+  .dose-item{gap:4px}
+  .d-ico{width:19px;height:19px;font-size:9.5px}
+  .d-age{font-size:11.5px}
+  .d-lb{font-size:9.5px}
+  .ov-axis span{font-size:8px}
+  .ov-axis span.sm-hide{display:none}
+  .stage h2{font-size:16.5px}
+  .stage.is-current .stage-head h2{padding-right:78px}
+  .dose-item{flex:none}
+  .dose-item.is-now{flex:1}
+  .dose-item:not(.is-now) .d-lb{display:none}
+}
+.d-lb{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:400px){
+  .dose{gap:4px;padding:5px 8px}
+  .d-ico{width:20px;height:20px;font-size:10px}
+  .d-age{font-size:12px}
+  .d-lb{font-size:9.8px}
+}
+.foot{padding:22px 16px calc(28px + env(safe-area-inset-bottom))}
+
+/* ---------- compact hero ---------- */
+.hero{padding:6px 16px 0}
+.hcard{
+  position:relative;overflow:hidden;border-radius:20px;padding:9px 14px 9px;color:#fff;
+  background:
+    radial-gradient(120% 170% at 100% -20%, rgba(45,212,191,.42) 0%, rgba(45,212,191,0) 55%),
+    linear-gradient(152deg,#0A3534 0%, #0C4D4A 46%, #0E6963 100%);
+  box-shadow:0 18px 32px -22px rgba(10,53,52,.75);
+}
+.hcard::after{content:'';position:absolute;right:-44px;top:-60px;width:150px;height:150px;border-radius:50%;border:24px solid rgba(153,246,228,.08);pointer-events:none}
+.h-row1{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+.date-pill{position:relative;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 9px 5px 11px}
+.date-pill svg{flex:none;color:#99F6E4}
+.date-pill .date-text{font-size:12.5px;font-weight:700;letter-spacing:-0.005em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.date-pill input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
+.h-status{flex:none;font-size:10.5px;font-weight:700;color:#99F6E4;background:rgba(94,234,212,.15);border:1px solid rgba(94,234,212,.34);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.h-row2{display:flex;align-items:baseline;gap:7px;margin-top:4px;position:relative;z-index:1;flex-wrap:wrap}
+.h-age{font-size:25px;font-weight:800;letter-spacing:-0.04em;line-height:1.08}
+.h-days{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.68);white-space:nowrap}
+.h-next{display:flex;align-items:center;gap:10px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.13);position:relative;z-index:1}
+.hn-text{display:flex;align-items:baseline;gap:6px;min-width:0;flex:1}
+.hn-text span{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.58);flex:none}
+.hn-text b{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hn-text em{font-style:normal;font-size:11.5px;font-weight:800;color:#99F6E4;white-space:nowrap;margin-left:auto;padding-left:4px}
+.hn-bar{flex:none;width:56px;height:5px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.hn-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2DD4BF,#99F6E4);transition:width .3s ease;min-width:4px}
+
+/* ---------- filters / view toggle ---------- */
+.filters{padding:7px 16px 0;padding-bottom:6px}
+.fchip{height:32px}
+.viewbar{padding:0 16px 6px}
+.seg{display:flex;background:#E7EBF0;border-radius:14px;padding:3px;gap:2px}
+.seg-btn{flex:1;height:30px;border-radius:11px;font-size:12.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px;transition:all .18s ease}
+.seg-btn.is-on{background:#fff;color:var(--teal-ink);box-shadow:0 6px 14px -10px rgba(16,24,40,.45),0 1px 2px rgba(16,24,40,.06)}
+
+/* ---------- horizontal timeline ---------- */
+.tl-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 16px 2px}
+.tl-title{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-0.02em}
+.tl-hint{font-size:10.5px;font-weight:600;color:var(--faint);white-space:nowrap}
+.tl-scroll{
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;
+  scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);
+}
+.tl-scroll::-webkit-scrollbar{display:none}
+.tl-inner{position:relative;display:flex;gap:5px;width:max-content;padding:2px 16px 2px}
+.tl-axis{position:absolute;left:52px;right:52px;top:32.5px;height:3px;border-radius:3px;background:#DDE4EB;z-index:0}
+.tl-axis i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#12A594,#0E9384);transition:width .35s cubic-bezier(.3,.7,.2,1)}
+.tl-node{
+  position:relative;flex:0 0 72px;width:72px;display:flex;flex-direction:column;align-items:center;
+  padding:2px 2px 5px;border-radius:16px;border:1px solid transparent;scroll-snap-align:center;
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,opacity .18s ease;
+}
+.tl-flag{height:17px;display:flex;align-items:center;justify-content:center}
+.tl-flag span{font-size:9px;font-weight:800;color:#fff;background:#0E9384;border-radius:999px;padding:1.5px 6px;line-height:1.25;letter-spacing:0;white-space:nowrap}
+.tl-mark{position:relative;z-index:1;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #D3DAE3;transition:all .2s ease}
+.tl-dot{width:7px;height:7px;border-radius:50%;background:#CBD5E1}
+.tl-check{display:none;width:13px;height:13px;color:#fff}
+.tl-node.is-done .tl-mark{background:#0E9384;border-color:#0E9384}
+.tl-node.is-done .tl-dot{display:none}
+.tl-node.is-done .tl-check{display:block}
+.tl-node.is-now .tl-mark{border-color:#0E9384;background:#fff;box-shadow:0 0 0 4px rgba(14,147,132,.14)}
+.tl-node.is-now .tl-dot{width:9px;height:9px;background:#0E9384}
+.tl-node.is-now .tl-mark::before{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(14,147,132,.42);animation:tlpulse 2s ease-out infinite;pointer-events:none}
+@keyframes tlpulse{0%{transform:scale(.72);opacity:.95}100%{transform:scale(1.32);opacity:0}}
+.tl-node.is-optional .tl-mark{border-style:dashed;border-color:#E5A268;background:#FFF8F0}
+.tl-node.is-optional .tl-dot{background:#D9631E}
+.tl-node.is-selected{background:#fff;border-color:var(--teal-line);box-shadow:0 10px 20px -14px rgba(14,147,132,.55)}
+.tl-node.is-selected.is-optional{border-color:var(--amber-line);box-shadow:0 10px 20px -14px rgba(217,99,30,.45)}
+.tl-node.is-selected .tl-name{color:var(--teal-ink)}
+.tl-node.is-selected.is-optional .tl-name{color:var(--amber-ink)}
+.tl-node.is-upcoming .tl-name{color:var(--muted)}
+.tl-name{margin-top:5px;font-size:12.5px;font-weight:800;color:var(--ink2);letter-spacing:-0.03em;line-height:1.15;white-space:nowrap}
+.tl-sub{display:flex;align-items:center;gap:4px;margin-top:2px;height:12px}
+.tl-cnt{font-size:9.5px;font-weight:700;color:var(--faint);white-space:nowrap}
+.tl-node.is-selected .tl-cnt{color:var(--muted)}
+.tl-dots{display:inline-flex;gap:2.5px}
+.tl-dots i{display:block;width:5px;height:5px;border-radius:50%}
+.tl-dots i.free{background:#0E9384}
+.tl-dots i.paid{background:#D9631E}
+.tl-node.is-disabled{opacity:.3;filter:grayscale(.5);pointer-events:none}
+
+/* ---------- prev / next step nav ---------- */
+.step-nav{display:flex;align-items:center;gap:7px;padding:4px 16px 2px}
+.step-btn{
+  flex:1;min-width:0;display:flex;align-items:center;gap:5px;height:31px;padding:0 11px;border-radius:12px;
+  background:#fff;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--ink2);
+  box-shadow:0 1px 2px rgba(16,24,40,.04);transition:all .15s ease;
+}
+.step-btn.next{justify-content:flex-end}
+.step-btn .sb-arrow{color:var(--teal);font-weight:700;font-size:13px;line-height:1;flex:none}
+.step-btn .sb-lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.step-btn:active{background:var(--teal-soft)}
+.step-btn:disabled{opacity:.38;pointer-events:none}
+.step-pos{flex:none;font-size:10.5px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 1px}
+.step-pos b{color:var(--ink2);font-weight:800}
+
+/* ---------- stage panel (single-stage view) ---------- */
+.tl{padding:2px 16px 0}
+.stage{display:none;padding-top:8px}
+.stage.is-active{display:block}
+
+/* ---------- 전체 한눈에 (overview gantt) ---------- */
+.ovwrap{padding:2px 16px 0}
+.ov-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ov-title{font-size:14px;font-weight:800;letter-spacing:-0.03em;color:var(--ink)}
+.ov-legend{display:flex;gap:5px;font-size:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ov-legend span{display:inline-flex;align-items:center;gap:3px}
+.ov-legend i{display:inline-block;width:9px;height:7px;border-radius:2px}
+.ov-legend i.free{background:#0E9384}
+.ov-legend i.paid{background:#D9631A}
+.ov-legend i.opt{background:#FBE3CF;border:1px dashed #D9631A}
+.ov-legend i.today{width:7px;height:7px;border-radius:50%;background:#0E9384}
+.ov-board{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 10px 8px;box-shadow:0 1px 2px rgba(16,24,40,.035)}
+.ov-axis{position:relative;height:15px;margin-bottom:4px}
+.ov-axis span{position:absolute;top:0;font-size:9px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap;transform:translateX(-50%)}
+.ov-axis span.first{transform:none}
+.ov-axis span.last{transform:translateX(-100%)}
+.ov-tdot{position:absolute;top:2px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#0E9384;border:1.5px solid #fff;box-shadow:0 0 0 2px rgba(14,147,132,.35);z-index:3}
+.ov-body{position:relative}
+.ov-grid{position:absolute;inset:0;pointer-events:none}
+.ov-grid i{position:absolute;top:0;bottom:0;width:1px;background:#F0F3F7}
+.ov-today{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed rgba(14,147,132,.55);pointer-events:none;z-index:0}
+.ov-rows{position:relative;z-index:1}
+.ov-row{display:block;width:100%;padding:5px 0 6px;border-top:1px solid #F1F4F8;border-radius:6px}
+.ov-row:first-child{border-top:0;padding-top:3px}
+.ov-row.is-off{opacity:.28;pointer-events:none}
+.ov-meta{display:flex;align-items:center;gap:5px;min-width:0}
+.ov-st{flex:none;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:800;line-height:1}
+.ov-st.done{background:var(--teal-soft);color:var(--teal-ink)}
+.ov-st.now{background:#0E9384;color:#fff;box-shadow:0 0 0 3px rgba(14,147,132,.18)}
+.ov-st.upcoming{background:#EEF1F5;color:var(--faint)}
+.ov-st.optional{background:var(--amber-soft);color:var(--amber-ink)}
+.ov-name{flex:none;font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;white-space:nowrap}
+.ov-cnt{flex:none;font-size:9px;font-weight:700;color:var(--faint);white-space:nowrap}
+.ov-sub{margin-left:auto;min-width:0;padding-left:6px;font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.01em}
+.ov-row.is-now .ov-name{color:var(--teal-ink)}
+.ov-track{position:relative;display:block;height:9px;margin-top:5px;border-radius:99px;background:#F2F5F8}
+.ov-row.is-now .ov-track{background:#E2F3F0}
+.ov-bar{position:absolute;top:0;height:9px;border-radius:99px;background:linear-gradient(90deg,#12A594,#0E9384);box-shadow:0 4px 8px -4px rgba(14,147,132,.5)}
+.ov-row.paid .ov-bar{background:linear-gradient(90deg,#E07A2F,#D9631A);box-shadow:0 4px 8px -4px rgba(217,99,30,.45)}
+.ov-row.opt .ov-bar{background:repeating-linear-gradient(115deg,#F2B98B 0 5px,#FFF4E8 5px 9px);border:1px dashed #DE9C64;box-shadow:none}
+.ov-foot{margin-top:9px;font-size:10.3px;font-weight:600;color:var(--faint);line-height:1.5;padding:0 2px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- sticky top bar -->
+  <header class="topbar">
+    <span class="tb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+    <h1 class="tb-title">우리 아기 예방접종 로드맵</h1>
+    <span class="tb-tag">v2</span>
+    <span class="tb-right">2026.10 기준</span>
+  </header>
+
+  <!-- compact hero -->
+  <section class="hero">
+    <div class="hcard" id="now-card">
+      <div class="h-row1">
+        <label class="date-pill">
+          <span class="date-text" id="date-text">2026. 8. 29.</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          <input type="date" id="birthdate" value="2026-08-29" aria-label="아기 생년월일">
+        </label>
+        <span class="h-status" id="now-status">지금 맞을 차례</span>
+      </div>
+      <div class="h-row2">
+        <span class="h-age" id="age-num">생후 4개월</span>
+        <span class="h-days" id="age-days">태어난 지 122일</span>
+      </div>
+      <div class="h-next">
+        <div class="hn-text">
+          <span>다음 접종</span>
+          <b id="next-label">생후 6개월 · 3차</b>
+          <em id="next-dday">D-61</em>
+        </div>
+        <div class="hn-bar"><i id="nf-fill" style="width:67%"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- filter chips -->
+  <div class="filters" role="tablist" aria-label="접종 구분 필터">
+    <button class="fchip is-on" data-filter="all" role="tab" aria-selected="true">전체 <span class="cnt" data-cnt="all">23</span></button>
+    <button class="fchip free" data-filter="free" role="tab" aria-selected="false">무료·NIP <span class="cnt" data-cnt="free">21</span></button>
+    <button class="fchip paid" data-filter="paid" role="tab" aria-selected="false">유료·선택 <span class="cnt" data-cnt="paid">6</span></button>
+  </div>
+
+  <!-- view switch -->
+  <div class="viewbar">
+    <div class="seg" role="tablist" aria-label="보기 방식">
+      <button class="seg-btn is-on" type="button" data-view="stages" role="tab" aria-selected="true">단계별 보기</button>
+      <button class="seg-btn" type="button" data-view="overview" role="tab" aria-selected="false">전체 한눈에</button>
+    </div>
+  </div>
+
+  <!-- ============ 단계별 보기 (가로 시간축) ============ -->
+  <section class="tlwrap" id="view-stages">
+    <div class="tl-head">
+      <span class="tl-title">접종 시간축</span>
+      <span class="tl-hint">탭해서 시기 이동 · 좌우로 밀어 보기</span>
+    </div>
+
+    <div class="tl-scroll" id="tl-scroll" aria-label="접종 시기 가로 시간축">
+      <div class="tl-inner" id="tl-inner">
+        <div class="tl-axis" aria-hidden="true"><i id="tl-axis-fill"></i></div>
+        <button class="tl-node" type="button" role="tab" data-stage="st-0" aria-selected="false">
+          <span class="tl-flag"></span>
+          <span class="tl-mark"><span class="tl-dot"></span><svg class="tl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <span class="tl-name">0M</span>
+          <span class="tl-sub"><span class="tl-cnt">-</span><span class="tl-dots"></span></span>
+        </button>
+        <button class="tl-node" type="button" role="tab" data-stage="st-1" aria-selected="false">
+          <span class="tl-flag"></span>
+          <span class="tl-mark"><span class="tl-dot"></span><svg class="tl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <span class="tl-name">1M</span>
+          <span class="tl-sub"><span class="tl-cnt">-</span><span class="tl-dots"></span></span>
+        </button>
+        <button class="tl-node" type="button" role="tab" data-stage="st-2" aria-selected="false">
+          <span class="tl-flag"></span>
+          <span class="tl-mark"><span class="tl-dot"></span><svg class="tl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <span class="tl-name">2·4·6M</span>
+          <span class="tl-sub"><span class="tl-cnt">-</span><span class="tl-dots"></span></span>
+        </button>
+        <button class="tl-node" type="button" role="tab" data-stage="st-3" aria-selected="false">
+          <span class="tl-flag"></span>
+          <span class="tl-mark"><span class="tl-dot"></span><svg class="tl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <span class="tl-name">12~15M</span>
+          <span class="tl-sub"><span class="tl-cnt">-</span><span class="tl-dots"></span></span>
+        </button>
+        <button class="tl-node" type="button" role="tab" data-stage="st-4" aria-selected="false">
+          <span class="tl-flag"></span>
+          <span class="tl-mark"><span class="tl-dot"></span><svg class="tl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <span class="tl-name">시즌·선택</span>
+          <span class="tl-sub"><span class="tl-cnt">-</span><span class="tl-dots"></span></span>
+        </button>
+        <button class="tl-node" type="button" role="tab" data-stage="st-5" aria-selected="false">
+          <span class="tl-flag"></span>
+          <span class="tl-mark"><span class="tl-dot"></span><svg class="tl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <span class="tl-name">12~23M</span>
+          <span class="tl-sub"><span class="tl-cnt">-</span><span class="tl-dots"></span></span>
+        </button>
+        <button class="tl-node" type="button" role="tab" data-stage="st-6" aria-selected="false">
+          <span class="tl-flag"></span>
+          <span class="tl-mark"><span class="tl-dot"></span><svg class="tl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <span class="tl-name">15~18M</span>
+          <span class="tl-sub"><span class="tl-cnt">-</span><span class="tl-dots"></span></span>
+        </button>
+        <button class="tl-node" type="button" role="tab" data-stage="st-7" aria-selected="false">
+          <span class="tl-flag"></span>
+          <span class="tl-mark"><span class="tl-dot"></span><svg class="tl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <span class="tl-name">24~35M</span>
+          <span class="tl-sub"><span class="tl-cnt">-</span><span class="tl-dots"></span></span>
+        </button>
+        <button class="tl-node" type="button" role="tab" data-stage="st-8" aria-selected="false">
+          <span class="tl-flag"></span>
+          <span class="tl-mark"><span class="tl-dot"></span><svg class="tl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <span class="tl-name">만4~6세</span>
+          <span class="tl-sub"><span class="tl-cnt">-</span><span class="tl-dots"></span></span>
+        </button>
+        <button class="tl-node" type="button" role="tab" data-stage="st-9" aria-selected="false">
+          <span class="tl-flag"></span>
+          <span class="tl-mark"><span class="tl-dot"></span><svg class="tl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <span class="tl-name">만11~12세</span>
+          <span class="tl-sub"><span class="tl-cnt">-</span><span class="tl-dots"></span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="step-nav">
+      <button class="step-btn" type="button" id="step-prev"><span class="sb-arrow" aria-hidden="true">←</span><span class="sb-lb">1개월</span></button>
+      <span class="step-pos"><b id="step-pos-num">3</b> / 10</span>
+      <button class="step-btn next" type="button" id="step-next"><span class="sb-lb">12~15개월</span><span class="sb-arrow" aria-hidden="true">→</span></button>
+    </div>
+
+    <main class="tl" id="tl">
+    <section class="stage" id="st-0">
+      <div class="stage-head">
+        <div class="stage-mark">0M</div>
+        <div>
+          <div class="stage-kicker">출생 직후 · 0개월</div>
+          <h2>태어나자마자 맞는 첫 접종</h2>
+        </div>
+        <span class="stage-flag" hidden>지금</span>
+      </div>
+<article class="vx" id="vx-hepb1" data-access="free" data-short="B형간염 1차">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">B형간염 (HepB) 1차</span><span class="badge free">무료·NIP</span></span>
+            <span class="vx-sub">사백신 · 근육주사 · 총 3회 중 1차</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>B형간염 — 간염이 오래가면 간경변·간암으로 갈 수 있는 바이러스 감염</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>사백신</b></div>
+            <div class="fact"><span>투여 경로</span><b>근육주사</b></div>
+            <div class="fact"><span>접종 횟수</span><b>3회 중 1차</b></div>
+          </div>
+          <div class="sect-label">국내 제품 · 제조/수입사</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">헤파뮨프리필드시린지</div><div class="p-c">SK바이오사이언스㈜</div></div>
+            <div class="prod"><div class="p-n">유박스비주</div><div class="p-c">㈜LG화학</div></div>
+            <div class="prod"><div class="p-n">유박스비프리필드주</div><div class="p-c">㈜LG화학</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>출생 후 최대한 빨리, <b>12시간 이내</b> 접종을 권장해요. 2차는 생후 1개월, 3차는 생후 6개월에 맞춰요.</span></div>
+        </div></div></div>
+      </article>
+    </section>
+    <section class="stage" id="st-1">
+      <div class="stage-head">
+        <div class="stage-mark">1M</div>
+        <div>
+          <div class="stage-kicker">생후 1개월 이내 (4주 이내)</div>
+          <h2>결핵(BCG)과 B형간염 2차</h2>
+        </div>
+        <span class="stage-flag" hidden>지금</span>
+      </div>
+<article class="vx" id="vx-bcg" data-access="mixed" data-short="결핵 BCG">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">결핵 (BCG)</span><span class="badge free">무료·NIP</span><span class="badge paid">경피용 유료</span></span>
+            <span class="vx-sub">생백신 · 1회 · 피내용(무료) 또는 경피용 도장형(유료)</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>결핵 — 주로 폐를 공격해요. 영아에서는 심한 결핵성 뇌수막염으로 이어질 수 있어요</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>생백신</b></div>
+            <div class="fact"><span>투여 경로</span><b>피내주사</b></div>
+            <div class="fact"><span>접종 횟수</span><b>1회</b></div>
+          </div>
+          <div class="grp">
+            <div class="grp-h"><span class="badge free">무료·NIP</span><span class="grp-t">피내용</span></div>
+            <div class="prods">
+              <div class="prod"><div class="p-n">피내용건조비씨지백신AJV주</div><div class="p-c">㈜엑세스파마</div></div>
+            </div>
+          </div>
+          <div class="grp">
+            <div class="grp-h"><span class="badge paid">유료·선택</span><span class="grp-t">경피용 (도장형)</span></div>
+            <div class="prods">
+              <div class="prod"><div class="p-n">경피용건조비씨지백신</div><div class="p-c">㈜한국백신</div></div>
+            </div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span><b>생후 1개월(4주) 이내</b>에 접종해요. 피내용은 무료(NIP), 경피용 도장형은 유료·선택이에요.</span></div>
+        </div></div></div>
+      </article>
+
+      <article class="vx" id="vx-hepb2" data-access="free" data-short="B형간염 2차">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">B형간염 (HepB) 2차</span><span class="badge free">무료·NIP</span></span>
+            <span class="vx-sub">사백신 · 근육주사 · 총 3회 중 2차</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>B형간염 — 간염이 오래가면 간경변·간암으로 갈 수 있는 바이러스 감염</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>사백신</b></div>
+            <div class="fact"><span>투여 경로</span><b>근육주사</b></div>
+            <div class="fact"><span>접종 횟수</span><b>3회 중 2차</b></div>
+          </div>
+          <div class="sect-label">국내 제품 · 제조/수입사</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">헤파뮨프리필드시린지</div><div class="p-c">SK바이오사이언스㈜</div></div>
+            <div class="prod"><div class="p-n">유박스비주</div><div class="p-c">㈜LG화학</div></div>
+            <div class="prod"><div class="p-n">유박스비프리필드주</div><div class="p-c">㈜LG화학</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span><b>6가 혼합백신(헥사심)을 선택하면</b> 생후 1개월 B형간염 2차 단독접종은 생략해요. 1차와 4주(28일) 이상 간격.</span></div>
+        </div></div></div>
+      </article>
+    </section>
+    <section class="stage" id="st-2">
+      <div class="stage-head">
+        <div class="stage-mark">2·4·6</div>
+        <div>
+          <div class="stage-kicker">생후 2 · 4 · 6개월</div>
+          <h2>기초 접종 — 가장 중요한 3번의 차수</h2>
+        </div>
+        <span class="stage-flag" hidden>지금</span>
+      </div>
+<div class="sameday" id="sameday-246">
+        <span class="sd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <div class="sd-txt">
+          <b>같은 날 동시 접종 안내</b>
+          <span>전국 위탁 소아과 무료(NIP) · 보통 2·4·6개월에 같은 날 동시 접종 (부위 분리)</span>
+        </div>
+      </div>
+
+      <div class="dose" id="dose-step">
+        <div class="dose-item is-done" data-dose="1"><span class="d-ico">✓</span><span class="d-age">2개월</span><span class="d-lb">1차</span></div>
+        <span class="dose-line"></span>
+        <div class="dose-item is-now" data-dose="2"><span class="d-ico">2</span><span class="d-age">4개월</span><span class="d-lb">2차 · 지금</span></div>
+        <span class="dose-line"></span>
+        <div class="dose-item" data-dose="3"><span class="d-ico">3</span><span class="d-age">6개월</span><span class="d-lb">3차</span></div>
+      </div>
+
+      <article class="vx" id="vx-combo" data-access="free" data-short="기초 혼합백신">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">기초 혼합백신 (DTaP·IPV·Hib·HepB)</span></span>
+            <span class="vx-sub"><span class="badge free">무료·NIP</span>사백신 · 근육주사 · 2·4·6개월 각 1회</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>디프테리아·파상풍·백일해·소아마비(폴리오)·Hib(뇌수막염·폐렴)·B형간염 — <b>6가지를 주사 1대로 한 번에</b></p></div>
+          <div class="factline">
+            <span class="fx"><i>분류</i>사백신</span>
+            <span class="fx"><i>경로</i>근육주사</span>
+            <span class="fx"><i>원칙</i>기초 3회 동일 제조사</span>
+          </div>
+
+          <div class="sect-label">같은 종류 비교 — 6가 vs 5가 vs 4가 혼합백신</div>
+          <div class="combos">
+            <div class="combo c6">
+              <div class="combo-top"><span class="combo-val">6가</span><span class="combo-sub">DTaP · IPV · Hib · HepB</span><span class="combo-note">6종 질환</span></div>
+              <div class="combo-p"><span class="p-n">헥사심프리필드시린지주</span><span class="p-c">㈜사노피-아벤티스코리아</span></div>
+              <div class="combo-d">한 번에 4가지를 다 커버 · <b>1개월 HepB 2차 생략</b>, 2·4·6개월 3회</div>
+            </div>
+            <div class="combo c5">
+              <div class="combo-top"><span class="combo-val">5가</span><span class="combo-sub">DTaP · IPV · Hib</span><span class="combo-note">5종 질환</span></div>
+              <div class="combo-p"><span class="p-n">펜탁심주</span><span class="p-c">㈜사노피-아벤티스코리아</span></div>
+              <div class="combo-p"><span class="p-n">인판릭스아이피브이힙주</span><span class="p-c">㈜글락소스미클라인</span></div>
+              <div class="combo-d"><b>B형간염만 따로</b> · HepB 단독 3차는 생후 6개월</div>
+            </div>
+            <div class="combo c4">
+              <div class="combo-top"><span class="combo-val">4가</span><span class="combo-sub">DTaP · IPV</span><span class="combo-note">4종 질환</span></div>
+              <div class="combo-p"><span class="p-n">테트락심주</span><span class="p-c">㈜사노피-아벤티스코리아</span></div>
+              <div class="combo-d"><b>Hib·HepB를 각각 따로</b> 맞춰야 해요</div>
+            </div>
+          </div>
+
+          <div class="sect-label">단독 백신 (따로 맞출 때)</div>
+          <div class="mini3">
+            <div class="m3"><span class="m3-k">DTaP</span><b>보령디티에이피백신주</b><em>㈜보령바이오파마</em></div>
+            <div class="m3"><span class="m3-k">IPV</span><b>아이피박스주</b><em>㈜보령바이오파마</em></div>
+            <div class="m3"><span class="m3-k">Hib</span><b>유히브주</b><em>㈜LG화학</em></div>
+          </div>
+
+          <div class="note"><span class="note-k">주의</span><span>기초 3회는 <b>같은 제조사</b>로. 4·5가는 HepB 3차를 6개월에 따로 맞춰요.</span></div>
+        </div></div></div>
+      </article>
+
+      <article class="vx" id="vx-pcv" data-access="free" data-short="폐렴구균">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">폐렴구균 단백결합 (PCV) 1~3차</span><span class="badge free">무료·NIP</span></span>
+            <span class="vx-sub">사백신 · 근육주사 · 2·4·6개월 각 1회</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>폐렴구균 감염 — <b>폐렴·중이염·수막염·균혈증(패혈증)</b>. 프리베나20은 그중 <b>20가지 혈청형</b>을 예방해요</p></div>
+          <div class="factline">
+            <span class="fx"><i>분류</i>사백신</span>
+            <span class="fx"><i>경로</i>근육주사</span>
+            <span class="fx"><i>횟수</i>기초 3회 + 추가 1회</span>
+          </div>
+          <div class="sect-label">같은 종류 비교 — 프리베나20 vs 프리베나13 vs 박스뉴반스(15가)</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">프리베나20프리필드시린지</div><span class="p-tag">20가</span><div class="p-c">한국화이자제약㈜</div><div class="p-d"><b>혈청형 20가지</b> — 가장 넓은 범위 (폐렴·중이염·수막염·균혈증)</div></div>
+            <div class="prod"><div class="p-n">프리베나13주</div><span class="p-tag">13가</span><div class="p-c">한국화이자제약㈜</div><div class="p-d"><b>혈청형 13가지</b> — 오랜 기간 쓰인 표준 제품</div></div>
+            <div class="prod"><div class="p-n">박스뉴반스프리필드시린지</div><span class="p-tag">15가</span><div class="p-c">한국엠에스디㈜</div><div class="p-d"><b>혈청형 15가지</b> — MSD의 15가 제품</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>10가·13가·15가·20가 제품 사이 <b>교차접종은 권장하지 않아요</b>. 1~3차와 12~15개월 4차까지 같은 제품으로 맞춰요.</span></div>
+        </div></div></div>
+      </article>
+
+      <article class="vx" id="vx-rota" data-access="free" data-short="로타바이러스">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">로타바이러스 (RV) 경구 생백신</span><span class="badge free">무료·NIP</span></span>
+            <span class="vx-sub">생백신 · 경구투여 · 로타텍 3회 / 로타릭스 2회</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>로타바이러스 장염 — <b>심한 구토·물설사·탈수</b>. 영아 입원의 흔한 원인, 로타텍은 <b>5개 혈청형</b></p></div>
+          <div class="factline">
+            <span class="fx"><i>분류</i>생백신(경구)</span>
+            <span class="fx"><i>경로</i>경구투여</span>
+            <span class="fx"><i>횟수</i>2회 또는 3회</span>
+          </div>
+          <div class="sect-label">같은 종류 비교 — 로타텍(3회·5가) vs 로타릭스(2회·1가)</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">로타텍액</div><span class="p-tag">5가 · 3회</span><div class="p-c">한국엠에스디㈜</div><div class="p-d"><b>2·4·6개월, 총 3회</b> — 5가지 혈청형을 예방해요</div></div>
+            <div class="prod"><div class="p-n">로타릭스프리필드</div><span class="p-tag">1가 · 2회</span><div class="p-c">㈜글락소스미클라인</div><div class="p-d"><b>2·4개월, 총 2회</b> — 1가지 혈청형을 예방해요</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span><b>1차는 생후 6주~14주 6일</b>, 마지막 차수는 <b>생후 8개월 0일까지</b> 맞춰야 해요. 1차와 마지막 차수는 같은 제품으로.</span></div>
+        </div></div></div>
+      </article>
+    </section>
+    <section class="stage" id="st-3">
+      <div class="stage-head">
+        <div class="stage-mark">12–15</div>
+        <div>
+          <div class="stage-kicker">생후 12 ~ 15개월</div>
+          <h2>돌 무렵 추가 접종 4가지</h2>
+        </div>
+        <span class="stage-flag" hidden>지금</span>
+      </div>
+<article class="vx" id="vx-hib4" data-access="free" data-short="Hib4">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">Hib 4차 (추가)</span><span class="badge free">무료·NIP</span></span>
+            <span class="vx-sub">사백신 · 근육주사 · 총 4회 중 4차</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>Hib 감염 — <b>뇌수막염·폐렴·후두개염</b>을 일으키는 b형 헤모필루스 인플루엔자</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>사백신</b></div>
+            <div class="fact"><span>투여 경로</span><b>근육주사</b></div>
+            <div class="fact"><span>접종 횟수</span><b>4회 중 4차</b></div>
+          </div>
+          <div class="sect-label">국내 제품 · 제조/수입사</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">유히브주</div><div class="p-c">㈜LG화학</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>생후 12~15개월에 추가 1회를 맞춰요.</span></div>
+        </div></div></div>
+      </article>
+
+      <article class="vx" id="vx-pcv4" data-access="free" data-short="폐렴구균4">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">폐렴구균 (PCV) 4차 (추가)</span><span class="badge free">무료·NIP</span></span>
+            <span class="vx-sub">사백신 · 근육주사 · 총 4회 중 4차</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>폐렴구균 감염 — <b>폐렴·중이염·수막염·균혈증(패혈증)</b></p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>사백신</b></div>
+            <div class="fact"><span>투여 경로</span><b>근육주사</b></div>
+            <div class="fact"><span>접종 횟수</span><b>4회 중 4차</b></div>
+          </div>
+          <div class="sect-label">국내 제품 · 제조/수입사</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">프리베나20프리필드시린지</div><span class="p-tag">20가</span><div class="p-c">한국화이자제약㈜</div></div>
+            <div class="prod"><div class="p-n">프리베나13주</div><span class="p-tag">13가</span><div class="p-c">한국화이자제약㈜</div></div>
+            <div class="prod"><div class="p-n">박스뉴반스프리필드시린지</div><span class="p-tag">15가</span><div class="p-c">한국엠에스디㈜</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>12~15개월 추가 1회. 앞선 차수와 <b>같은 제품</b>으로 교차접종 없이 맞춰요.</span></div>
+        </div></div></div>
+      </article>
+
+      <article class="vx" id="vx-mmr1" data-access="free" data-short="MMR1">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">MMR (홍역·볼거리·풍진) 1차</span><span class="badge free">무료·NIP</span></span>
+            <span class="vx-sub">생백신 · 피하주사 · 총 2회 중 1차</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>홍역·볼거리·풍진 — 고열·발진, 볼거리(귀밑 붓기), 임신부 감염 시 태아 기형 위험까지</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>생백신</b></div>
+            <div class="fact"><span>투여 경로</span><b>피하주사</b></div>
+            <div class="fact"><span>접종 횟수</span><b>2회 중 1차</b></div>
+          </div>
+          <div class="sect-label">국내 제품 · 제조/수입사</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">엠엠알Ⅱ주</div><div class="p-c">한국엠에스디㈜</div></div>
+            <div class="prod"><div class="p-n">프리오릭스주</div><div class="p-c">㈜글락소스미클라인</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>생후 12~15개월에 1차, <b>만 4~6세에 2차</b>를 맞춰요.</span></div>
+        </div></div></div>
+      </article>
+
+      <article class="vx" id="vx-var" data-access="free" data-short="수두">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">수두 (VAR) 1회</span><span class="badge free">무료·NIP</span></span>
+            <span class="vx-sub">생백신 · 피하주사 · 1회</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>수두 — 온몸에 물집·발진·가려움·발열. 성인이 걸리면 훨씬 심해요</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>생백신</b></div>
+            <div class="fact"><span>투여 경로</span><b>피하주사</b></div>
+            <div class="fact"><span>접종 횟수</span><b>1회</b></div>
+          </div>
+          <div class="sect-label">국내 제품 · 제조/수입사</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">배리셀라주</div><div class="p-c">㈜녹십자</div></div>
+            <div class="prod"><div class="p-n">스카이바리셀라주</div><div class="p-c">SK바이오사이언스㈜</div></div>
+            <div class="prod"><div class="p-n">바리-엘백신</div><div class="p-c">보란파마</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>생후 12~15개월에 1회 접종해요.</span></div>
+        </div></div></div>
+      </article>
+    </section>
+    <section class="stage is-optional" id="st-4">
+      <div class="stage-head">
+        <div class="stage-mark">선택</div>
+        <div>
+          <div class="stage-kicker">생후 6개월부터 · 시기와 별개로 챙겨요</div>
+          <h2>시즌 · 선택 예방접종</h2>
+        </div>
+        <span class="stage-flag" hidden>지금</span>
+      </div>
+<article class="vx" id="vx-rsv" data-access="paid" data-short="RSV">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">RSV 장기지속형 예방항체</span><span class="badge paid">유료·선택</span></span>
+            <span class="vx-sub">예방항체 · 1회 · 병·의원 공개가 약 44~70만 원</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>RSV 감염 — 영아에서 <b>세기관지염·폐렴</b>을 일으켜 입원까지 가는 경우가 있어요</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>예방항체</b></div>
+            <div class="fact"><span>투여 경로</span><b>근육주사</b></div>
+            <div class="fact"><span>투여 횟수</span><b>1회</b></div>
+          </div>
+          <div class="sect-label paid">국내 제품 · 제조/수입사 · 공개가</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">베이포투스</div><div class="p-c">㈜사노피</div><div class="p-p">병·의원 공개가 약 45~70만 원</div></div>
+            <div class="prod"><div class="p-n">엔플론시아</div><div class="p-c">한국엠에스디㈜</div><div class="p-p">병·의원 공개가 약 44~60만 원</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>백신이 아닌 <b>예방항체</b>예요. RSV 유행기(가을~겨울) 출생아·영아에게 1회 투여해요. 가격은 2026-12 한국일보 기준, 접종 여부는 소아청소년과 상담.</span></div>
+        </div></div></div>
+      </article>
+
+      <article class="vx" id="vx-flu" data-access="mixed" data-short="독감">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">인플루엔자 (독감)</span><span class="badge free">무료·NIP</span><span class="badge paid">비강은 유료</span></span>
+            <span class="vx-sub">생후 6개월~만 13세 매년 · 주사(무료) 또는 비강 스프레이(유료)</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>인플루엔자 — 고열·기침·근육통. 영아·소아는 <b>폐렴·중이염</b>으로 이어질 수 있어요</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>사백신 (주사)</b></div>
+            <div class="fact"><span>투여 경로</span><b>근육주사</b></div>
+            <div class="fact"><span>접종 횟수</span><b>매년 1회</b></div>
+          </div>
+          <div class="grp">
+            <div class="grp-h"><span class="badge free">무료·NIP</span><span class="grp-t">주사형 · 생후 6개월~만 13세</span></div>
+            <div class="prods">
+              <div class="prod"><div class="p-n">지씨플루쿼드리밸런트</div><div class="p-c">㈜녹십자</div></div>
+              <div class="prod"><div class="p-n">스카이셀플루</div><div class="p-c">SK바이오사이언스㈜</div></div>
+              <div class="prod"><div class="p-n">보령플루백신Ⅴ/Ⅷ-TF</div><div class="p-c">㈜보령바이오파마</div></div>
+              <div class="prod"><div class="p-n">코박스인플루PF</div><div class="p-c">㈜한국백신</div></div>
+              <div class="prod"><div class="p-n">일양플루백신</div><div class="p-c">일양약품㈜</div></div>
+              <div class="prod"><div class="p-n">플루아릭스</div><div class="p-c">㈜글락소스미클라인</div></div>
+              <div class="prod"><div class="p-n">박씨그리프주</div><div class="p-c">㈜사노피-아벤티스코리아</div></div>
+            </div>
+          </div>
+          <div class="grp">
+            <div class="grp-h"><span class="badge paid">유료·선택</span><span class="grp-t">비강 스프레이 생백신</span></div>
+            <div class="prods">
+              <div class="prod"><div class="p-n">플루미스트인트라나잘스프레이</div><div class="p-c">한국아스트라제네카㈜</div></div>
+            </div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span><b>생후 6개월~만 13세는 매년 무료(NIP)</b>. 생후 6개월~만 8세 첫 접종은 4주 간격 2회, 그 뒤로는 매년 1회예요. 유행 전 가을~겨울에 맞춰요.</span></div>
+        </div></div></div>
+      </article>
+
+      
+
+      <article class="vx" id="vx-mening" data-access="paid" data-short="수막구균">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">수막구균</span><span class="badge paid">유료·선택</span></span>
+            <span class="vx-sub">사백신 · 근육주사 · 횟수는 제품·연령에 따라</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>수막구균 감염 — <b>수막염·패혈증</b>. 급격히 나빠져 응급치료가 필요한 급성 감염</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>사백신</b></div>
+            <div class="fact"><span>투여 경로</span><b>근육주사</b></div>
+            <div class="fact"><span>접종 횟수</span><b>제품·연령에 따라</b></div>
+          </div>
+          <div class="sect-label paid">국내 제품 · 제조/수입사</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">멘비오</div><div class="p-c">㈜글락소스미클라인</div></div>
+            <div class="prod"><div class="p-n">벡세로프리필드시린지</div><div class="p-c">㈜글락소스미클라인</div></div>
+            <div class="prod"><div class="p-n">메낙트라</div><div class="p-c">㈜사노피-아벤티스코리아</div></div>
+            <div class="prod"><div class="p-n">멘쿼드피주</div><div class="p-c">㈜사노피-아벤티스코리아</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>국가예방접종(NIP)에 포함되지 않는 <b>유료·선택</b> 접종이에요. 필요한 횟수는 제품과 아이 연령에 따라 달라요.</span></div>
+        </div></div></div>
+      </article>
+    </section>
+    <section class="stage" id="st-5">
+      <div class="stage-head">
+        <div class="stage-mark">12–23</div>
+        <div>
+          <div class="stage-kicker">생후 12 ~ 23개월</div>
+          <h2>A형간염과 일본뇌염 시작</h2>
+        </div>
+        <span class="stage-flag" hidden>지금</span>
+      </div>
+<article class="vx" id="vx-hepa" data-access="free" data-short="A형간염">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">A형간염 (HepA) 1~2차</span><span class="badge free">무료·NIP</span></span>
+            <span class="vx-sub">사백신 · 근육주사 · 1·2차 (6~12개월 간격)</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>A형간염 — 급성 간염(발열·황달·피로). 성인이 걸리면 훨씬 심해요</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>사백신</b></div>
+            <div class="fact"><span>투여 경로</span><b>근육주사</b></div>
+            <div class="fact"><span>접종 횟수</span><b>2회 · 6~12개월 간격</b></div>
+          </div>
+          <div class="sect-label">국내 제품 · 제조/수입사</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">하브릭스주</div><div class="p-c">㈜글락소스미클라인</div></div>
+            <div class="prod"><div class="p-n">박타프리필드시린지</div><div class="p-c">한국엠에스디㈜</div></div>
+            <div class="prod"><div class="p-n">보령A형간염백신프리필드시린지주</div><div class="p-c">㈜보령바이오파마</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>생후 12~23개월에 1차, <b>6~12개월(최대 18개월) 간격</b>으로 2차. 1·2차는 같은 제품으로 맞춰요.</span></div>
+        </div></div></div>
+      </article>
+
+      <article class="vx" id="vx-je" data-access="mixed" data-short="일본뇌염">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">일본뇌염 (JE)</span><span class="badge free">무료·NIP</span><span class="badge paid">유료 선택</span></span>
+            <span class="vx-sub">사백신 총 5회 또는 생백신 총 2회 — 선택 1</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>일본뇌염 — 모기에 물려 감염, <b>뇌염·뇌수막염</b>을 일으켜 후유증이 남을 수 있어요</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>사백신·생백신</b></div>
+            <div class="fact"><span>총 횟수</span><b>사백신 5회 / 생백신 2회</b></div>
+            <div class="fact"><span>시작 시기</span><b>생후 12~23개월</b></div>
+          </div>
+          <div class="grp">
+            <div class="grp-h"><span class="badge free">무료·NIP</span><span class="grp-t">불활성화 사백신 · 총 5회</span></div>
+            <div class="prods">
+              <div class="prod"><div class="p-n">녹십자-세포배양일본뇌염백신주</div><div class="p-c">㈜녹십자</div></div>
+              <div class="prod"><div class="p-n">보령세포배양일본뇌염백신주</div><div class="p-c">㈜보령바이오파마</div></div>
+            </div>
+          </div>
+          <div class="grp">
+            <div class="grp-h"><span class="badge free">무료·NIP</span><span class="grp-t">약독화 생백신 · 총 2회</span></div>
+            <div class="prods">
+              <div class="prod"><div class="p-n">씨디.제박스</div><div class="p-c">㈜글로박스</div></div>
+            </div>
+          </div>
+          <div class="grp">
+            <div class="grp-h"><span class="badge paid">유료·선택</span><span class="grp-t">약독화 생백신</span></div>
+            <div class="prods">
+              <div class="prod"><div class="p-n">이모젭주</div><div class="p-c">㈜한독</div></div>
+            </div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>사백신(총 5회)과 생백신(총 2회) 중 하나를 골라 접종해요. 1차는 생후 12~23개월에 시작해요.</span></div>
+        </div></div></div>
+      </article>
+    </section>
+    <section class="stage" id="st-6">
+      <div class="stage-head">
+        <div class="stage-mark">15–18</div>
+        <div>
+          <div class="stage-kicker">생후 15 ~ 18개월</div>
+          <h2>DTaP 4차 추가</h2>
+        </div>
+        <span class="stage-flag" hidden>지금</span>
+      </div>
+<article class="vx" id="vx-dtap4" data-access="free" data-short="DTaP4">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">DTaP 4차 (추가)</span><span class="badge free">무료·NIP</span></span>
+            <span class="vx-sub">사백신 · 근육주사 · 총 5회 중 4차</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>디프테리아·파상풍·백일해 — 기침·근육 경련·호흡곤란으로 이어지는 3가지 감염</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>사백신</b></div>
+            <div class="fact"><span>투여 경로</span><b>근육주사</b></div>
+            <div class="fact"><span>접종 횟수</span><b>5회 중 4차</b></div>
+          </div>
+          <div class="sect-label">국내 제품 · 제조/수입사</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">보령디티에이피백신주</div><span class="p-tag">DTaP</span><div class="p-c">㈜보령바이오파마</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>15~18개월 추가 접종은 앞선 기초 접종과 <b>제조사가 달라도 선택할 수 있어요</b>.</span></div>
+        </div></div></div>
+      </article>
+    </section>
+    <section class="stage" id="st-7">
+      <div class="stage-head">
+        <div class="stage-mark">24–35</div>
+        <div>
+          <div class="stage-kicker">생후 24 ~ 35개월</div>
+          <h2>일본뇌염 추가 차수</h2>
+        </div>
+        <span class="stage-flag" hidden>지금</span>
+      </div>
+<article class="vx" id="vx-je-add" data-access="free" data-short="일본뇌염 추가">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">일본뇌염 추가 (사백신 3차 / 생백신 2차)</span><span class="badge free">무료·NIP</span></span>
+            <span class="vx-sub">사백신 3차 또는 생백신 2차</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>일본뇌염 — 모기로 전파되는 뇌염·뇌수막염</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>사백신·생백신</b></div>
+            <div class="fact"><span>해당 차수</span><b>사백신 3차 · 생백신 2차</b></div>
+            <div class="fact"><span>시기</span><b>생후 24~35개월</b></div>
+          </div>
+          <div class="sect-label">국내 제품 · 제조/수입사</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">녹십자-세포배양일본뇌염백신주</div><span class="p-tag">사백신</span><div class="p-c">㈜녹십자</div></div>
+            <div class="prod"><div class="p-n">보령세포배양일본뇌염백신주</div><span class="p-tag">사백신</span><div class="p-c">㈜보령바이오파마</div></div>
+            <div class="prod"><div class="p-n">씨디.제박스</div><span class="p-tag">생백신</span><div class="p-c">㈜글로박스</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>1차로 고른 백신 종류에 맞춰 사백신은 3차, 생백신은 2차를 맞춰요.</span></div>
+        </div></div></div>
+      </article>
+    </section>
+    <section class="stage" id="st-8">
+      <div class="stage-head">
+        <div class="stage-mark">4–6세</div>
+        <div>
+          <div class="stage-kicker">만 4 ~ 6세</div>
+          <h2>취학 전 추가 접종</h2>
+        </div>
+        <span class="stage-flag" hidden>지금</span>
+      </div>
+<article class="vx" id="vx-dtap5" data-access="free" data-short="DTaP5·IPV4">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">DTaP 5차 · IPV 4차</span><span class="badge free">무료·NIP</span></span>
+            <span class="vx-sub">사백신 · 근육주사 · 만 4~6세 · 또는 4가 혼합(테트락심)</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>디프테리아·파상풍·백일해 + <b>소아마비(폴리오)</b> — 팔다리 마비를 남기는 소아마비까지</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>사백신</b></div>
+            <div class="fact"><span>투여 경로</span><b>근육주사</b></div>
+            <div class="fact"><span>접종 횟수</span><b>DTaP 5차 · IPV 4차</b></div>
+          </div>
+          <div class="sect-label">국내 제품 · 제조/수입사</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">테트락심주</div><span class="p-tag">4가 · 한 번에</span><div class="p-c">㈜사노피-아벤티스코리아</div><div class="p-d">DTaP 5차 + IPV 4차를 <b>한 번에</b></div></div>
+            <div class="prod"><div class="p-n">보령디티에이피백신주</div><span class="p-tag">DTaP</span><div class="p-c">㈜보령바이오파마</div></div>
+            <div class="prod"><div class="p-n">아이피박스주</div><span class="p-tag">IPV</span><div class="p-c">㈜보령바이오파마</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>만 4~6세에 DTaP 5차와 IPV 4차를 맞춰요. <b>4가 혼합백신(테트락심)</b> 한 번으로 두 가지를 함께 맞출 수 있어요.</span></div>
+        </div></div></div>
+      </article>
+
+      <article class="vx" id="vx-mmr2" data-access="free" data-short="MMR2">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">MMR 2차</span><span class="badge free">무료·NIP</span></span>
+            <span class="vx-sub">생백신 · 피하주사 · 총 2회 중 2차</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>홍역·볼거리·풍진 — 고열·발진, 볼거리(귀밑 붓기), 임신부 감염 시 태아 기형 위험까지</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>생백신</b></div>
+            <div class="fact"><span>투여 경로</span><b>피하주사</b></div>
+            <div class="fact"><span>접종 횟수</span><b>2회 중 2차</b></div>
+          </div>
+          <div class="sect-label">국내 제품 · 제조/수입사</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">엠엠알Ⅱ주</div><div class="p-c">한국엠에스디㈜</div></div>
+            <div class="prod"><div class="p-n">프리오릭스주</div><div class="p-c">㈜글락소스미클라인</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>만 4~6세에 2차를 맞춰요.</span></div>
+        </div></div></div>
+      </article>
+
+      <article class="vx" id="vx-je4" data-access="free" data-short="일본뇌염4">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">일본뇌염 사백신 4차 (만 6세)</span><span class="badge free">무료·NIP</span></span>
+            <span class="vx-sub">불활성화 사백신 · 만 6세</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>일본뇌염 — 모기로 전파되는 뇌염·뇌수막염</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>사백신(불활성화)</b></div>
+            <div class="fact"><span>해당 차수</span><b>사백신 4차</b></div>
+            <div class="fact"><span>시기</span><b>만 6세</b></div>
+          </div>
+          <div class="sect-label">국내 제품 · 제조/수입사</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">녹십자-세포배양일본뇌염백신주</div><div class="p-c">㈜녹십자</div></div>
+            <div class="prod"><div class="p-n">보령세포배양일본뇌염백신주</div><div class="p-c">㈜보령바이오파마</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>사백신을 선택한 경우 <b>만 6세에 4차</b>를 맞춰요.</span></div>
+        </div></div></div>
+      </article>
+    </section>
+    <section class="stage" id="st-9">
+      <div class="stage-head">
+        <div class="stage-mark">11–12</div>
+        <div>
+          <div class="stage-kicker">만 11 ~ 12세</div>
+          <h2>청소년기 부스터와 HPV</h2>
+        </div>
+        <span class="stage-flag" hidden>지금</span>
+      </div>
+<article class="vx" id="vx-tdap" data-access="free" data-short="Tdap">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">Tdap 6차</span><span class="badge free">무료·NIP</span></span>
+            <span class="vx-sub">사백신 · 근육주사 · 만 11~12세 · 대체 Td 가능</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>파상풍·디프테리아·백일해 — 청소년기에 면역을 다시 올려 주는 부스터</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>사백신</b></div>
+            <div class="fact"><span>투여 경로</span><b>근육주사</b></div>
+            <div class="fact"><span>접종 횟수</span><b>1회 (Tdap)</b></div>
+          </div>
+          <div class="grp">
+            <div class="grp-h"><span class="badge free">무료·NIP</span><span class="grp-t">Tdap</span></div>
+            <div class="prods">
+              <div class="prod"><div class="p-n">아다셀프리필드시린지</div><div class="p-c">㈜사노피-아벤티스코리아</div></div>
+              <div class="prod"><div class="p-n">부스트릭스프리필드시린지</div><div class="p-c">㈜글락소스미클라인</div></div>
+            </div>
+          </div>
+          <div class="grp">
+            <div class="grp-h"><span class="badge free">무료·NIP</span><span class="grp-t">대체 Td</span></div>
+            <div class="prods">
+              <div class="prod"><div class="p-n">디티부스터주</div><div class="p-c">㈜엑세스파마</div></div>
+              <div class="prod"><div class="p-n">녹십자티디백신프리필드시린지주</div><div class="p-c">㈜녹십자</div></div>
+            </div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>만 11~12세에 Tdap 1회. Tdap 대신 <b>Td</b>로 맞출 수도 있어요.</span></div>
+        </div></div></div>
+      </article>
+
+      <article class="vx" id="vx-je5" data-access="free" data-short="일본뇌염5">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">일본뇌염 사백신 5차 (만 12세)</span><span class="badge free">무료·NIP</span></span>
+            <span class="vx-sub">불활성화 사백신 · 만 12세</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>일본뇌염 — 모기로 전파되는 뇌염·뇌수막염</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>사백신(불활성화)</b></div>
+            <div class="fact"><span>해당 차수</span><b>사백신 5차</b></div>
+            <div class="fact"><span>시기</span><b>만 12세</b></div>
+          </div>
+          <div class="sect-label">국내 제품 · 제조/수입사</div>
+          <div class="prods">
+            <div class="prod"><div class="p-n">녹십자-세포배양일본뇌염백신주</div><div class="p-c">㈜녹십자</div></div>
+            <div class="prod"><div class="p-n">보령세포배양일본뇌염백신주</div><div class="p-c">㈜보령바이오파마</div></div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>사백신을 선택한 경우 <b>만 12세에 5차</b>를 맞춰요.</span></div>
+        </div></div></div>
+      </article>
+
+      <article class="vx" id="vx-hpv" data-access="mixed" data-short="HPV">
+        <button class="vx-head" type="button" aria-expanded="false">
+          <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>
+          <span class="vx-txt">
+            <span class="vx-t"><span class="vx-name">HPV (사람유두종바이러스)</span><span class="badge free">무료·NIP</span><span class="badge paid">유료 선택</span></span>
+            <span class="vx-sub">사백신 · 근육주사 · 여아 12~14세 2회 무료</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vx-body"><div class="vx-inner"><div class="vx-pad">
+          <div class="disease"><span class="d-k">예방 질병</span><p>HPV 감염 — <b>자궁경부암</b> 등 생식기 암과 생식기 사마귀의 원인</p></div>
+          <div class="facts">
+            <div class="fact"><span>백신 분류</span><b>사백신(재조합)</b></div>
+            <div class="fact"><span>투여 경로</span><b>근육주사</b></div>
+            <div class="fact"><span>접종 횟수</span><b>여아 12~14세 2회</b></div>
+          </div>
+          <div class="grp">
+            <div class="grp-h"><span class="badge free">무료·NIP</span><span class="grp-t">여아 12~14세 · 2회</span></div>
+            <div class="prods">
+              <div class="prod"><div class="p-n">가다실프리필드시린지</div><span class="p-tag">HPV4</span><div class="p-c">한국엠에스디㈜</div></div>
+            </div>
+          </div>
+          <div class="grp">
+            <div class="grp-h"><span class="badge paid">유료·선택</span><span class="grp-t">유료 제품</span></div>
+            <div class="prods">
+              <div class="prod"><div class="p-n">서바릭스프리필드시린지</div><span class="p-tag amber">HPV2</span><div class="p-c">㈜글락소스미클라인</div></div>
+              <div class="prod"><div class="p-n">가다실9프리필드시린지</div><span class="p-tag amber">HPV9</span><div class="p-c">한국엠에스디㈜</div></div>
+            </div>
+          </div>
+          <div class="note"><span class="note-k">주의</span><span>국가예방접종(NIP) 대상은 <b>여아 12~14세 2회</b>예요. 그 밖의 경우에는 유료·선택 제품으로 접종해요.</span></div>
+        </div></div></div>
+      </article>
+    </section>
+    </main>
+  </section>
+
+  <!-- ============ 전체 한눈에 (가로 간트 요약) ============ -->
+  <section class="ovwrap" id="view-overview" hidden>
+    <div class="ov-head">
+      <h2 class="ov-title">전체 흐름 한눈에</h2>
+      <div class="ov-legend">
+        <span><i class="free"></i>무료</span>
+        <span><i class="paid"></i>유료</span>
+        <span><i class="opt"></i>시즌·선택</span>
+        <span><i class="today"></i>오늘</span>
+      </div>
+    </div>
+    <div class="ov-board">
+      <div class="ov-axis" id="ov-axis"></div>
+      <div class="ov-body">
+        <div class="ov-grid" id="ov-grid" aria-hidden="true"></div>
+        <div class="ov-today" id="ov-today" hidden></div>
+        <div class="ov-rows" id="ov-rows"></div>
+      </div>
+    </div>
+    <p class="ov-foot">가로 눈금은 시기를 단계별로 나눈 것으로 비례 눈금이 아니에요. 막대는 그 접종 시기, 점선 막대는 시기와 상관없이 챙기는 선택 접종이에요. 항목을 누르면 단계별 보기로 이동해요.</p>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-card">
+      <div class="foot-t">자료 출처</div>
+      <p>질병관리청 예방접종도우미 (최종검토 2026-10-19 기준)<br>RSV 예방항체 가격 · 2026-12 한국일보 보도 기준</p>
+      <p class="foot-warn">접종 전 반드시 소아청소년과 전문의 상담 필요</p>
+      <p class="foot-fine">· 질병관리청 예방접종도우미 등 공개 자료를 정리한 참고용 안내입니다.<br>· 제품명·회사명은 국내 유통 제품 기준이며, 백신 수급에 따라 달라질 수 있어요.</p>
+    </div>
+    <div class="foot-end">우리 아기 예방접종 로드맵 · v2 · 기준일 2026-12-29</div>
+  </footer>
+</div>
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- 기준일 (기기 기준 오늘 날짜) ---------- */
+  var _now = new Date();
+  var TODAY = new Date(_now.getFullYear(), _now.getMonth(), _now.getDate());
+
+  function parseDate(v){
+    var p = (v || '').split('-');
+    if (p.length !== 3) return null;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function addMonths(date, n){
+    var y = date.getFullYear(), m = date.getMonth() + n;
+    var lastDay = new Date(y, m + 1, 0).getDate();
+    return new Date(y, m, Math.min(date.getDate(), lastDay));
+  }
+  function diffDays(a, b){ return Math.round((b - a) / 86400000); }
+  function monthsBetween(b, t){
+    var m = (t.getFullYear() - b.getFullYear()) * 12 + (t.getMonth() - b.getMonth());
+    if (t.getDate() < b.getDate()) m--;
+    return Math.max(0, m);
+  }
+
+  /* ---------- 시간축 단계 정의 (노드 순서 = 화면 가로 순서) ---------- */
+  var STAGES = [
+    { id:'st-0', label:'0M',       nav:'0개월',      short:'출생', start:0,   end:1,    barStart:0,   barEnd:1   },
+    { id:'st-1', label:'1M',       nav:'1개월',      short:'1개월',      start:1,   end:2,    barStart:1,   barEnd:2   },
+    { id:'st-2', label:'2·4·6M',   nav:'2·4·6개월',  short:'2·4·6개월',   start:2,   end:12,   barStart:2,   barEnd:6   },
+    { id:'st-3', label:'12~15M',   nav:'12~15개월',  short:'12~15개월',   start:12,  end:15,   barStart:12,  barEnd:15  },
+    { id:'st-4', label:'시즌·선택', nav:'시즌·선택',  short:'시즌·선택',   start:6,   end:9999, optional:true, barStart:6, barEnd:156 },
+    { id:'st-5', label:'12~23M',   nav:'12~23개월',  short:'12~23개월',   start:12,  end:24,   barStart:12,  barEnd:24  },
+    { id:'st-6', label:'15~18M',   nav:'15~18개월',  short:'15~18개월',   start:15,  end:18,   barStart:15,  barEnd:18  },
+    { id:'st-7', label:'24~35M',   nav:'24~35개월',  short:'24~35개월',   start:24,  end:36,   barStart:24,  barEnd:36  },
+    { id:'st-8', label:'만4~6세',   nav:'만4~6세',    short:'만 4~6세',    start:48,  end:84,   barStart:48,  barEnd:72  },
+    { id:'st-9', label:'만11~12세', nav:'만11~12세',  short:'만 11~12세',  start:132, end:156,  barStart:132, barEnd:156 }
+  ];
+  var OV_ORDER = ['st-0','st-1','st-2','st-4','st-3','st-5','st-6','st-7','st-8','st-9'];
+
+  /* ---------- DOM ---------- */
+  var birthInput = document.getElementById('birthdate');
+  var dateText = document.getElementById('date-text');
+  var ageNum = document.getElementById('age-num');
+  var ageDays = document.getElementById('age-days');
+  var nowStatus = document.getElementById('now-status');
+  var nextLabel = document.getElementById('next-label');
+  var nextDday = document.getElementById('next-dday');
+  var nfFill = document.getElementById('nf-fill');
+  var doseStep = document.getElementById('dose-step');
+  var track = document.getElementById('tl-scroll');
+  var axisFill = document.getElementById('tl-axis-fill');
+  var stepPrev = document.getElementById('step-prev');
+  var stepNext = document.getElementById('step-next');
+  var stepPosNum = document.getElementById('step-pos-num');
+  var fchips = Array.prototype.slice.call(document.querySelectorAll('.fchip'));
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('.tl-node'));
+  var stageEls = {};
+  Array.prototype.slice.call(document.querySelectorAll('.stage')).forEach(function(el){ stageEls[el.id] = el; });
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.vx'));
+  var viewStages = document.getElementById('view-stages');
+  var viewOverview = document.getElementById('view-overview');
+  var ovAxis = document.getElementById('ov-axis');
+  var ovGrid = document.getElementById('ov-grid');
+  var ovToday = document.getElementById('ov-today');
+  var ovRows = document.getElementById('ov-rows');
+
+  var state = null, selectedId = null, filter = 'all', view = 'stages';
+
+  /* ---------- 현재 단계 계산 (v1 로직 그대로) ---------- */
+  function computeState(birth){
+    var m = monthsBetween(birth, TODAY);
+    var d = diffDays(birth, TODAY);
+    var s = { m:m, d:d, stages:[], status:'지금 맞을 차례', dose:0, next:null };
+
+    if (m < 1){
+      s.stages = ['st-0']; s.status = '지금 맞을 차례';
+      s.next = { label:'생후 1개월 · BCG · HepB 2차', date:addMonths(birth, 1) };
+    } else if (m < 2){
+      s.stages = ['st-1']; s.status = '지금 맞을 차례';
+      s.next = { label:'생후 2개월 · 기초 1차', date:addMonths(birth, 2) };
+    } else if (m < 12){
+      s.stages = ['st-2'];
+      var dose = m < 4 ? 1 : (m < 6 ? 2 : 3);
+      s.dose = dose;
+      if (m % 2 === 0 && m >= 2){ s.status = '지금 맞을 차례'; }
+      else if (m < 6){ s.status = '곧 맞을 차례'; }
+      else { s.status = '3차 차수 확인'; }
+      if (m < 6){
+        var nm = (m % 2 === 0) ? m + 2 : m + 1;
+        s.next = { label:'생후 ' + nm + '개월 · ' + (nm / 2) + '차', date:addMonths(birth, nm) };
+      } else {
+        s.next = { label:'생후 12~15개월 · 돌 접종', date:addMonths(birth, 12) };
+      }
+    } else if (m < 15){
+      s.stages = ['st-3']; s.status = '지금 맞을 차례';
+      s.next = { label:'생후 15개월 · DTaP 4차', date:addMonths(birth, 15) };
+    } else if (m < 24){
+      s.stages = ['st-6', 'st-5']; s.status = '지금 맞을 차례';
+      s.next = { label:'생후 24~35개월 · 일본뇌염 추가', date:addMonths(birth, 24) };
+    } else if (m < 36){
+      s.stages = ['st-7']; s.status = '지금 맞을 차례';
+      s.next = { label:'만 4세 · DTaP 5차 · IPV 4차', date:addMonths(birth, 48) };
+    } else if (m < 48){
+      s.stages = []; s.status = '쉬어가는 시기';
+      s.next = { label:'만 4세 · DTaP 5차 · IPV 4차', date:addMonths(birth, 48) };
+    } else if (m < 84){
+      s.stages = ['st-8']; s.status = '지금 맞을 차례';
+      s.next = { label:'만 11~12세 · Tdap 6차', date:addMonths(birth, 132) };
+    } else if (m < 132){
+      s.stages = []; s.status = '쉬어가는 시기';
+      s.next = { label:'만 11~12세 · Tdap 6차', date:addMonths(birth, 132) };
+    } else if (m < 156){
+      s.stages = ['st-9']; s.status = '지금 맞을 차례';
+      s.next = { label:'만 13세 이후 · 추가 접종 상담', date:addMonths(birth, 156) };
+    } else {
+      s.stages = []; s.status = '청소년기 · 상담';
+      s.next = null;
+    }
+    return s;
+  }
+
+  function stageIndex(id){
+    for (var i = 0; i < STAGES.length; i++) if (STAGES[i].id === id) return i;
+    return -1;
+  }
+  function nodeOf(id){ return document.querySelector('.tl-node[data-stage="' + id + '"]'); }
+  function cardMatches(card, f){
+    var a = card.getAttribute('data-access');
+    return f === 'all' || (f === 'free' && a !== 'paid') || (f === 'paid' && a !== 'free');
+  }
+  function visibleCardsOf(stId){
+    var sec = stageEls[stId];
+    if (!sec) return [];
+    return Array.prototype.slice.call(sec.querySelectorAll('.vx')).filter(function(c){ return cardMatches(c, filter); });
+  }
+  function stateName(st){
+    if (st.optional) return 'optional';
+    if (state.stages.indexOf(st.id) !== -1) return 'now';
+    if (state.m >= st.end) return 'done';
+    return 'upcoming';
+  }
+
+  /* ---------- 히어로 ---------- */
+  function renderHero(s){
+    ageNum.textContent = s.m >= 12
+      ? ('만 ' + Math.floor(s.m / 12) + '세' + (s.m % 12 ? ' ' + (s.m % 12) + '개월' : ''))
+      : ('생후 ' + s.m + '개월');
+    ageDays.textContent = '태어난 지 ' + s.d.toLocaleString('ko-KR') + '일';
+    nowStatus.textContent = s.status;
+
+    if (s.next){
+      var dd = diffDays(TODAY, s.next.date);
+      nextLabel.textContent = s.next.label;
+      nextDday.textContent = dd > 0 ? ('D-' + dd) : (dd === 0 ? 'D-DAY' : 'D+' + Math.abs(dd));
+      var span = Math.max(1, diffDays(parseDate(birthInput.value) || TODAY, s.next.date));
+      var pct = Math.min(100, Math.max(4, Math.round(s.d * 1 / span * 100)));
+      nfFill.style.width = pct + '%';
+    } else {
+      nextLabel.textContent = '예정된 국가예방접종 차수 없음';
+      nextDday.textContent = '';
+      nfFill.style.width = '100%';
+    }
+  }
+
+  /* ---------- 시간축 노드 상태 ---------- */
+  function updateNodes(){
+    var prog = -1;
+    nodes.forEach(function(node, i){
+      var st = STAGES[i];
+      var cs = visibleCardsOf(st.id);
+      var n = cs.length;
+      var hasFree = cs.some(function(c){ return c.getAttribute('data-access') !== 'paid'; });
+      var hasPaid = cs.some(function(c){ return c.getAttribute('data-access') !== 'free'; });
+      var ns = stateName(st);
+
+      node.classList.toggle('is-done', ns === 'done');
+      node.classList.toggle('is-now', ns === 'now');
+      node.classList.toggle('is-optional', ns === 'optional');
+      node.classList.toggle('is-upcoming', ns === 'upcoming');
+      node.classList.toggle('is-disabled', n === 0);
+      node.setAttribute('aria-disabled', n === 0 ? 'true' : 'false');
+
+      node.querySelector('.tl-cnt').textContent = n + '종';
+      var dots = '';
+      if (hasFree) dots += '<i class="free"></i>';
+      if (hasPaid) dots += '<i class="paid"></i>';
+      node.querySelector('.tl-dots').innerHTML = dots;
+      node.querySelector('.tl-flag').innerHTML = (ns === 'now') ? '<span>지금</span>' : '';
+
+      if (ns === 'done' || ns === 'now') prog = i;
+    });
+    axisFill.style.width = Math.max(0, prog * 77) + 'px';
+  }
+
+  function updateStageFlags(s){
+    STAGES.forEach(function(st){
+      var el = stageEls[st.id];
+      var on = s.stages.indexOf(st.id) !== -1;
+      el.classList.toggle('is-current', on);
+      var f = el.querySelector('.stage-flag');
+      if (f){
+        f.hidden = !on;
+        if (on) f.textContent = (st.id === 'st-2') ? ('지금 ' + s.m + '개월') : '지금';
+      }
+    });
+  }
+
+  function renderDose(s){
+    if (!doseStep) return;
+    var cur = s.m < 4 ? 1 : (s.m < 6 ? 2 : 3);
+    var allDone = s.m >= 12;
+    var isNow = s.stages.indexOf('st-2') !== -1 && s.status === '지금 맞을 차례';
+    doseStep.querySelectorAll('.dose-item').forEach(function(item){
+      var n = +item.getAttribute('data-dose');
+      var done = allDone || n < cur;
+      var now = !allDone && n === cur;
+      var ico = item.querySelector('.d-ico');
+      var lb = item.querySelector('.d-lb');
+      item.classList.toggle('is-now', now);
+      item.classList.toggle('is-done', done);
+      ico.textContent = done ? '✓' : String(n);
+      lb.textContent = done ? (n + '차') : (now ? (isNow ? '지금' : '다음') : (n + '차'));
+    });
+  }
+
+  /* ---------- 단계 선택 ---------- */
+  function enabledStages(){
+    return STAGES.filter(function(st){ return visibleCardsOf(st.id).length > 0; });
+  }
+
+  function ensureNodeVisible(node){
+    if (!track.clientWidth) return;
+    var nl = node.offsetLeft, nr = nl + node.offsetWidth;
+    var sl = track.scrollLeft, cw = track.clientWidth;
+    if (nl - sl < 24) track.scrollTo({ left: Math.max(0, nl - 24), behavior:'smooth' });
+    else if (nr - sl > cw - 24) track.scrollTo({ left: nr - cw + 24, behavior:'smooth' });
+  }
+
+  function selectStage(id, opts){
+    opts = opts || {};
+    var st = STAGES[stageIndex(id)];
+    if (!st) return;
+
+    selectedId = id;
+    nodes.forEach(function(n){
+      var on = n.getAttribute('data-stage') === id;
+      n.classList.toggle('is-selected', on);
+      n.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    STAGES.forEach(function(s2){ stageEls[s2.id].classList.toggle('is-active', s2.id === id); });
+
+    var en = enabledStages().map(function(e){ return e.id; });
+    var pos = en.indexOf(id);
+    var prev = pos > 0 ? STAGES[stageIndex(en[pos - 1])] : null;
+    var next = (pos >= 0 && pos < en.length - 1) ? STAGES[stageIndex(en[pos + 1])] : null;
+    stepPrev.disabled = !prev;
+    stepPrev.querySelector('.sb-lb').textContent = prev ? prev.nav : '처음';
+    stepNext.disabled = !next;
+    stepNext.querySelector('.sb-lb').textContent = next ? next.nav : '끝';
+    stepPosNum.textContent = String(stageIndex(id) + 1);
+
+    if (!opts.noScroll){
+      var node = nodeOf(id);
+      if (node) ensureNodeVisible(node);
+    }
+    if (view === 'overview') buildOverview();
+  }
+
+  /* ---------- 필터 ---------- */
+  function setFilter(f){
+    filter = f;
+    fchips.forEach(function(ch){
+      var on = ch.getAttribute('data-filter') === f;
+      ch.classList.toggle('is-on', on);
+      ch.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    cards.forEach(function(c){ c.classList.toggle('is-hidden', !cardMatches(c, f)); });
+    updateNodes();
+
+    var st = selectedId ? STAGES[stageIndex(selectedId)] : null;
+    if (!st || visibleCardsOf(st.id).length === 0){
+      var cur = stageIndex(selectedId || STAGES[0].id), best = null, bestD = 99;
+      STAGES.forEach(function(s2, i){
+        if (visibleCardsOf(s2.id).length === 0) return;
+        var d = Math.abs(i - cur);
+        if (d < bestD || (d === bestD && i > cur)){ bestD = d; best = s2.id; }
+      });
+      if (best) selectStage(best);
+    } else {
+      selectStage(selectedId);
+    }
+    if (view === 'overview') buildOverview();
+  }
+
+  /* ---------- 기본 선택 단계 ---------- */
+  function defaultStage(){
+    var i;
+    for (i = 0; i < state.stages.length; i++){
+      if (visibleCardsOf(state.stages[i]).length > 0) return state.stages[i];
+    }
+    for (i = 0; i < STAGES.length; i++){
+      if (visibleCardsOf(STAGES[i].id).length > 0 && stateName(STAGES[i]) === 'upcoming') return STAGES[i].id;
+    }
+    var en = enabledStages();
+    if (!en.length) return null;
+    // 모두 지난 시기(청소년기 이후)면 마지막 단계를 연다
+    return en[en.length - 1].id;
+  }
+
+  /* ---------- 생년월일 변경 ---------- */
+  function onBirthChange(){
+    var b = parseDate(birthInput.value);
+    if (!b) return;
+    dateText.textContent = b.getFullYear() + '. ' + (b.getMonth() + 1) + '. ' + b.getDate() + '.';
+    state = computeState(b);
+    renderHero(state);
+    updateNodes();
+    updateStageFlags(state);
+    renderDose(state);
+    var ds = defaultStage();
+    if (ds) selectStage(ds);
+    if (view === 'overview') buildOverview();
+  }
+
+  /* ---------- 전체 한눈에 ---------- */
+  var SEG = [[0,1,26],[1,2,22],[2,6,54],[6,12,40],[12,18,46],[18,24,22],[24,36,30],[36,48,26],[48,72,34],[72,132,26],[132,156,24]];
+  var SEG_TOTAL = 350;
+  function xPct(month){
+    var m = Math.max(0, Math.min(156, month)), acc = 0;
+    for (var i = 0; i < SEG.length; i++){
+      var a = SEG[i][0], b = SEG[i][1], w = SEG[i][2];
+      if (m <= b || i === SEG.length - 1){
+        var f = b === a ? 0 : Math.min(1, Math.max(0, (m - a) / (b - a)));
+        return (acc + w * f) / SEG_TOTAL * 100;
+      }
+      acc += w;
+    }
+    return 100;
+  }
+  var OV_TICKS = [[0,'0M'],[1,'1M'],[2,'2M'],[6,'6M'],[12,'12M'],[18,''],[24,'24M'],[36,'3세'],[48,'4세'],[72,'6세'],[156,'12세']];
+
+  function buildOverview(){
+    if (!ovAxis.getAttribute('data-built')){
+      var ax = '', gr = '';
+      OV_TICKS.forEach(function(t, i){
+        var p = xPct(t[0]).toFixed(2) + '%';
+        var cls = (i === 0 ? 'first' : (i === OV_TICKS.length - 1 ? 'last' : '')) + (t[1] === '1M' ? ' sm-hide' : '');
+        if (t[1]) ax += '<span class="' + cls + '" style="left:' + p + '">' + t[1] + '</span>';
+        gr += '<i style="left:' + p + '"></i>';
+      });
+      ax += '<i class="ov-tdot" id="ov-tdot" hidden></i>';
+      ovAxis.innerHTML = ax;
+      ovGrid.innerHTML = gr;
+      ovAxis.setAttribute('data-built', '1');
+    }
+
+    var tdot = document.getElementById('ov-tdot');
+    if (state.m <= 156){
+      var tp = xPct(state.m).toFixed(2) + '%';
+      ovToday.hidden = false;
+      ovToday.style.left = tp;
+      if (tdot){ tdot.hidden = false; tdot.style.left = tp; }
+    } else {
+      ovToday.hidden = true;
+      if (tdot) tdot.hidden = true;
+    }
+
+    var html = '';
+    OV_ORDER.forEach(function(id){
+      var st = STAGES[stageIndex(id)];
+      var cs = visibleCardsOf(id);
+      var ns = stateName(st);
+      var hasFree = cs.some(function(c){ return c.getAttribute('data-access') !== 'paid'; });
+      var hasPaid = cs.some(function(c){ return c.getAttribute('data-access') !== 'free'; });
+      var cls = 'ov-row' + (st.optional ? ' opt' : (hasPaid && !hasFree ? ' paid' : '')) + (ns === 'now' ? ' is-now' : '') + (cs.length === 0 ? ' is-off' : '');
+      var glyph = ns === 'done' ? '✓' : (ns === 'now' ? '●' : (st.optional ? '+' : ''));
+      var sub = cs.length ? cs.map(function(c){ return c.getAttribute('data-short'); }).join(' · ') : '해당 접종 없음';
+      var left = xPct(st.barStart);
+      var w = Math.max(xPct(st.barEnd) - left, 5.2);
+      if (left + w > 100) left = 100 - w;
+      html += '<button type="button" class="ov-row ' + cls + '" data-stage="' + id + '">' +
+        '<span class="ov-meta"><span class="ov-st ' + ns + '">' + glyph + '</span>' +
+        '<span class="ov-name">' + st.short + '</span><span class="ov-cnt">' + cs.length + '종</span>' +
+        '<span class="ov-sub">' + sub + '</span></span>' +
+        '<span class="ov-track"><i class="ov-bar" style="left:' + left.toFixed(2) + '%;width:' + w.toFixed(2) + '%"></i></span>' +
+        '</button>';
+    });
+    ovRows.innerHTML = html;
+  }
+
+  function setView(v){
+    view = v;
+    segBtns.forEach(function(b){
+      var on = b.getAttribute('data-view') === v;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    viewStages.hidden = (v !== 'stages');
+    viewOverview.hidden = (v !== 'overview');
+    if (v === 'overview') buildOverview();
+    else if (selectedId) selectStage(selectedId);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  birthInput.addEventListener('change', onBirthChange);
+  birthInput.addEventListener('input', onBirthChange);
+
+  document.addEventListener('click', function(e){
+    var head = e.target.closest('.vx-head');
+    if (head){
+      var card = head.closest('.vx');
+      var open = card.classList.toggle('is-open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+  });
+
+  nodes.forEach(function(node){
+    node.addEventListener('click', function(){
+      if (node.classList.contains('is-disabled')) return;
+      selectStage(node.getAttribute('data-stage'));
+    });
+  });
+
+  stepPrev.addEventListener('click', function(){
+    if (stepPrev.disabled || !selectedId) return;
+    var en = enabledStages().map(function(e){ return e.id; });
+    var pos = en.indexOf(selectedId);
+    if (pos > 0) selectStage(en[pos - 1]);
+  });
+  stepNext.addEventListener('click', function(){
+    if (stepNext.disabled || !selectedId) return;
+    var en = enabledStages().map(function(e){ return e.id; });
+    var pos = en.indexOf(selectedId);
+    if (pos >= 0 && pos < en.length - 1) selectStage(en[pos + 1]);
+  });
+
+  fchips.forEach(function(ch){
+    ch.addEventListener('click', function(){ setFilter(ch.getAttribute('data-filter')); });
+  });
+  segBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setView(b.getAttribute('data-view')); });
+  });
+
+  ovRows.addEventListener('click', function(e){
+    var b = e.target.closest('.ov-row');
+    if (!b) return;
+    var id = b.getAttribute('data-stage');
+    setView('stages');
+    selectStage(id, { noScroll: true });
+    var y = Math.round(viewStages.getBoundingClientRect().top + window.scrollY - 52);
+    window.scrollTo({ top: Math.max(0, y), behavior:'smooth' });
+  });
+
+  /* ---------- 초기화 ---------- */
+  var cnt = {
+    all: cards.length,
+    free: cards.filter(function(c){ return c.getAttribute('data-access') !== 'paid'; }).length,
+    paid: cards.filter(function(c){ return c.getAttribute('data-access') !== 'free'; }).length
+  };
+  Array.prototype.slice.call(document.querySelectorAll('[data-cnt]')).forEach(function(el){
+    el.textContent = cnt[el.getAttribute('data-cnt')];
+  });
+
+  state = computeState(parseDate(birthInput.value) || TODAY);
+  renderHero(state);
+  updateNodes();
+  updateStageFlags(state);
+  renderDose(state);
+  selectStage(defaultStage(), { noScroll: true });
+  buildOverview();
+})();
+</script>
+</body>
+</html>

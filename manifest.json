@@ -1,0 +1,22 @@
+{
+  "name": "우리 아기 예방접종 로드맵",
+  "short_name": "예방접종 로드맵",
+  "description": "출생~만 12세 국가예방접종(NIP·무료)과 유료·선택 접종을 가로 시간축으로 정리한 로드맵. 단계별 접종 시기·질병, 국내 유통 백신 제품명·제조사, 동시접종 안내와 백신 비교.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/baby-vaccine/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#F4F6F9",
+  "theme_color": "#0B3D3B",
+  "categories": ["health", "medical", "parenting"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
